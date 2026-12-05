@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import "../Style/ShopProducts.css";
+import { API_URL } from "../api";
 
 const AddProduct = ({ setShowAddProduct, shopId }) => {
   const [products, setProducts] = useState([]);
@@ -7,7 +8,7 @@ const AddProduct = ({ setShowAddProduct, shopId }) => {
   const getProducts = async () => {
     try {
       const res = await fetch(
-        `http://localhost:5000/products/notAv-products/${shopId}`,
+        `${API_URL}/products/notAv-products/${shopId}`,
         {
           method: "GET",
           headers: { token: localStorage.token },
@@ -22,7 +23,7 @@ const AddProduct = ({ setShowAddProduct, shopId }) => {
 
   const addProductToShop = async (productId) => {
     try {
-      const res = await fetch(`http://localhost:5000/products/add-product`, {
+      const res = await fetch(`${API_URL}/products/add-product`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -1,11 +1,13 @@
-const jwt = require('jsonwebtoken');
-require('dotenv').config();
+const jwt = require("jsonwebtoken");
+require("dotenv").config();
 
-function tokenGenerator(user_id) {
-    const payload = {
-        user: user_id
-    }
-    return jwt.sign(payload, process.env.jwtSecret);
+/**
+ * Signs a login token.
+ * @param {string} user  account identifier (admin email, shop phone or customer phone)
+ * @param {"admin"|"shop"|"customer"} role
+ */
+function tokenGenerator(user, role) {
+  return jwt.sign({ user, role }, process.env.jwtSecret, { expiresIn: "7d" });
 }
 
 module.exports = tokenGenerator;

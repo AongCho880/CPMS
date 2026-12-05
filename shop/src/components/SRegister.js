@@ -266,7 +266,7 @@
 //   const handleRegistrationSubmit = async e => {
 //     e.preventDefault();
 //     try {
-//       const response = await fetch("http://localhost:5000/auth/shop-register", {
+//       const response = await fetch(`${API_URL}/auth/shop-register`, {
 //         method: "POST",
 //         headers: {
 //           "Content-Type": "application/json",
@@ -826,7 +826,7 @@
 //   const handleRegistrationSubmit = async e => {
 //     e.preventDefault();
 //     try {
-//       const response = await fetch("http://localhost:5000/auth/shop-register", {
+//       const response = await fetch(`${API_URL}/auth/shop-register`, {
 //         method: "POST",
 //         headers: {
 //           "Content-Type": "application/json",
@@ -1125,6 +1125,7 @@
 import React, { Fragment, useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Form } from "react-bootstrap";
+import { API_URL } from "../api";
 // import QRCode from "qrcode.react";
 
 const SRegister = ({ handleClose }) => {
@@ -1198,7 +1199,7 @@ const SRegister = ({ handleClose }) => {
     setDistrict(""); // Reset district when division changes
     try {
       const response = await fetch(
-        `http://localhost:5000/location/shop-loc/${selectedDivision}`,
+        `${API_URL}/location/shop-loc/${selectedDivision}`,
         {
           method: "GET",
         }
@@ -1225,7 +1226,7 @@ const SRegister = ({ handleClose }) => {
     try {
       // Fetch sub-districts based on the selected district
       const response = await fetch(
-        `http://localhost:5000/location/shop-locsub/${selectedDistrict}`,
+        `${API_URL}/location/shop-locsub/${selectedDistrict}`,
         {
           method: "GET",
         }
@@ -1255,7 +1256,7 @@ const SRegister = ({ handleClose }) => {
     try {
       // Fetch sub-districts based on the selected district
       const response = await fetch(
-        `http://localhost:5000/location/shop-locuc/${selectedSubDistrict}`,
+        `${API_URL}/location/shop-locuc/${selectedSubDistrict}`,
         {
           method: "GET",
         }
@@ -1538,7 +1539,7 @@ const SRegister = ({ handleClose }) => {
   const handleRegistrationSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch("http://localhost:5000/auth/shop-register", {
+      const response = await fetch(`${API_URL}/auth/shop-register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -2286,7 +2287,7 @@ export default SRegister;
 //   const handleRegistrationSubmit = async (e) => {
 //     e.preventDefault();
 //     try {
-//       const response = await fetch("http://localhost:5000/auth/shop-register", {
+//       const response = await fetch(`${API_URL}/auth/shop-register`, {
 //         method: "POST",
 //         headers: {
 //           "Content-Type": "application/json",

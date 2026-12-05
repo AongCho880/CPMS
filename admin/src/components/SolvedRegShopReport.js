@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Table, Button, Modal } from "react-bootstrap";
 import "../style/reg.css";
+import { API_URL } from "../api";
 
 const SolvedRegShopReport = () => {
   const [shops, setShops] = useState([]);
@@ -22,7 +23,7 @@ const SolvedRegShopReport = () => {
   const fetchShops = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/adminreport/shopssolved",
+        `${API_URL}/adminreport/shopssolved`,
         {
           method: "GET",
         }
@@ -86,7 +87,7 @@ const SolvedRegShopReport = () => {
 
   // const updateReportsStatus = async (shopName) => {
   //   try {
-  //     const response = await fetch(`http://localhost:5000/adminreport/updateStatus/${shopName}`, {
+  //     const response = await fetch(`${API_URL}/adminreport/updateStatus/${shopName}`, {
   //       method: "PUT",
   //       headers: {
   //         "Content-Type": "application/json"

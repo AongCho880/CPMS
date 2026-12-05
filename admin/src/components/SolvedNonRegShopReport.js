@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Table, Button, Modal } from "react-bootstrap";
 import "../style/reg.css";
+import { API_URL } from "../api";
 
 const UnsolvedNonRegShopReport = () => {
   const [unions, setUnions] = useState([]);
@@ -26,7 +27,7 @@ const UnsolvedNonRegShopReport = () => {
   const fetchUnions = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/adminreport/nonreg/solved/unions",
+        `${API_URL}/adminreport/nonreg/solved/unions`,
         {
           method: "GET",
         }
@@ -116,7 +117,7 @@ const UnsolvedNonRegShopReport = () => {
   // ) => {
   //   try {
   //     const response = await fetch(
-  //       `http://localhost:5000/adminreport/nonreg/updateStatus/${divisionName}/${districtName}/${subdistrictName}/${unionName}`,
+  //       `${API_URL}/adminreport/nonreg/updateStatus/${divisionName}/${districtName}/${subdistrictName}/${unionName}`,
   //       {
   //         method: "PUT",
   //         headers: {
@@ -171,7 +172,7 @@ const UnsolvedNonRegShopReport = () => {
   // ) => {
   //   try {
   //     const response = await fetch(
-  //       `http://localhost:5000/adminreport/nonregshops/updateStatus/${divisionName}/${districtName}/${subdistrictName}/${unionName}/${wordName}/${roadName}/${shopName}`,
+  //       `${API_URL}/adminreport/nonregshops/updateStatus/${divisionName}/${districtName}/${subdistrictName}/${unionName}/${wordName}/${roadName}/${shopName}`,
   //       {
   //         method: "PUT",
   //         headers: {
@@ -791,7 +792,7 @@ export default UnsolvedNonRegShopReport;
 
 //   const fetchShops = async () => {
 //     try {
-//       const response = await fetch("http://localhost:5000/adminreport/shopssolved", {
+//       const response = await fetch(`${API_URL}/adminreport/shopssolved`, {
 //         method: "GET"
 //       });
 
@@ -853,7 +854,7 @@ export default UnsolvedNonRegShopReport;
 
 //   // const updateReportsStatus = async (shopName) => {
 //   //   try {
-//   //     const response = await fetch(`http://localhost:5000/adminreport/updateStatus/${shopName}`, {
+//   //     const response = await fetch(`${API_URL}/adminreport/updateStatus/${shopName}`, {
 //   //       method: "PUT",
 //   //       headers: {
 //   //         "Content-Type": "application/json"

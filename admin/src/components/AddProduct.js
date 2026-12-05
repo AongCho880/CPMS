@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useHistory } from "react-router-dom";
 import "../style/AddProduct.css"; // Import CSS file for styling
+import { API_URL } from "../api";
 
 const AddProduct = () => {
   const [product, setProduct] = useState({
@@ -19,7 +20,7 @@ const AddProduct = () => {
 
     console.log("From Front-end: ", product);
 
-    fetch("http://localhost:5000/products/admin-add-product", {
+    fetch(`${API_URL}/products/admin-add-product`, {
       method: "POST",
       headers: {
         "Content-type": "application/json",
@@ -172,7 +173,7 @@ export default AddProduct;
 
 //     console.log("From Front-end: ", product);
 
-//     fetch("http://localhost:5000/products/admin-add-product", {
+//     fetch(`${API_URL}/products/admin-add-product`, {
 //       method: "POST",
 //       headers: {
 //         "Content-type": "application/json",
@@ -332,7 +333,7 @@ export default AddProduct;
 //     formData.append("image", product.image);
 
 //     try {
-//       const response = await fetch('http://localhost:5000/products/admin-add-product', {
+//       const response = await fetch(`${API_URL}/products/admin-add-product`, {
 //         method: "POST",
 //         body: formData,
 //       });

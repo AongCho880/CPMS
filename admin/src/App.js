@@ -16,6 +16,7 @@ import AdminLogin from "./components/AdminLogin";
 import AdminRegister from "./components/AdminRegister";
 import AdminDashboard from "./components/AdminDashboard";
 import AdminHome from "./components/AdminHome";
+import { API_URL } from "./api";
 
 // toast.configure();
 
@@ -23,7 +24,7 @@ function App() {
   const checkAuthenticated = async () => {
     console.log("Hell oform checkAuthenticated App.js");
     try {
-      const res = await fetch("http://localhost:5000/admin/check-auth", {
+      const res = await fetch(`${API_URL}/admin/check-auth`, {
         method: "GET",
         headers: { token: localStorage.token }
       });

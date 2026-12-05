@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { debounce } from "lodash"; // Import debounce function
 import "../Style/ShopDetails.css";
 import { Table, Button, Modal } from "react-bootstrap";
+import { API_URL } from "../api";
 
 const ShopDetails = ({ profile }) => {
   const [reportData, setReportData] = useState([]);
@@ -25,7 +26,7 @@ const ShopDetails = ({ profile }) => {
     try {
       setIsLoading(true); // Set loading to true when fetching data
       const response = await fetch(
-        `http://localhost:5000/adminreport/all-reports/shop/${profile.s_phone}`,
+        `${API_URL}/adminreport/all-reports/shop/${profile.s_phone}`,
         {
           method: "GET",
         }

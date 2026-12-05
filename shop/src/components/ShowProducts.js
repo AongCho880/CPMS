@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "../Style/ShopProducts.css";
+import { API_URL } from "../api";
 
 const ShowProducts = ({ shopId }) => {
   const [products, setProducts] = useState([]);
@@ -9,7 +10,7 @@ const ShowProducts = ({ shopId }) => {
     const fetchProducts = async () => {
       try {
         const res = await fetch(
-          `http://localhost:5000/products/shop-products/${shopId}`,
+          `${API_URL}/products/shop-products/${shopId}`,
           {
             method: "GET",
             headers: { token: localStorage.token },
@@ -27,7 +28,7 @@ const ShowProducts = ({ shopId }) => {
   console.log("Products Image ------------:", products.image_data);
   const handleDelete = async (productId) => {
     try {
-      const res = await fetch(`http://localhost:5000/products/remove-product`, {
+      const res = await fetch(`${API_URL}/products/remove-product`, {
         method: "DELETE",
         headers: {
           "Content-Type": "application/json",

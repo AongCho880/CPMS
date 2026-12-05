@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Modal } from "react-bootstrap";
 import RegistrationForm from "./CustRegistration";
 import "../Style/ShopLogin.css";
+import { API_URL } from "../api";
 
 const CustLogin = ({ setAuth }) => {
   const [showRegistration, setShowRegistration] = useState(false);
@@ -16,7 +17,7 @@ const CustLogin = ({ setAuth }) => {
       const c_phone = formData.get("phone");
       const c_password = formData.get("password");
 
-      const response = await fetch("http://localhost:5000/auth/cust-login", {
+      const response = await fetch(`${API_URL}/auth/cust-login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

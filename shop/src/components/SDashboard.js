@@ -4,6 +4,7 @@ import { BrowserRouter as Router, Switch, Route, Link } from "react-router-dom";
 import AddProduct from "./AddProduct";
 import ShowProducts from "./ShowProducts";
 import ShopDetails from "./ShopDetails";
+import { API_URL } from "../api";
 
 const SDashboard = ({ setAuth }) => {
   const [profile, setProfile] = useState({});
@@ -13,7 +14,7 @@ const SDashboard = ({ setAuth }) => {
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const res = await fetch("http://localhost:5000/auth/shop-dashboard", {
+        const res = await fetch(`${API_URL}/auth/shop-dashboard`, {
           method: "GET",
           headers: { token: localStorage.token },
         });

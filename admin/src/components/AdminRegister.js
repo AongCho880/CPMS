@@ -2,6 +2,7 @@ import React, { Fragment, useState, useEffect } from "react";
 import { Link, Redirect } from "react-router-dom";
 import { Form, Button, Container } from "react-bootstrap";
 import "../App.css";
+import { API_URL } from "../api";
 
 const AdminRegister = ({ setAuth }) => {
   const [inputs, setInputs] = useState({
@@ -22,7 +23,7 @@ const AdminRegister = ({ setAuth }) => {
     try {
       const body = { email, password };
       const response = await fetch(
-        "http://localhost:5000/admin/admin-register",
+        `${API_URL}/admin/admin-register`,
         {
           method: "POST",
           headers: {

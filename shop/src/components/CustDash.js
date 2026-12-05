@@ -6,6 +6,7 @@ import Profile from "./CustProfile";
 import Shop from "./CustShop";
 import Report from "./CustReport";
 import CustProducts from "./CustProducts";
+import { API_URL } from "../api";
 
 const CustDash = ({ setAuth }) => {
     const [profile, setProfile] = useState({});
@@ -21,7 +22,7 @@ const CustDash = ({ setAuth }) => {
 
     const getProfile = async () => {
         try {
-            const res = await fetch("http://localhost:5000/auth/cust-dashboard", {
+            const res = await fetch(`${API_URL}/auth/cust-dashboard`, {
                 method: "GET",
                 headers: { token: localStorage.token },
             });

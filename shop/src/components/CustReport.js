@@ -1,5 +1,6 @@
 import React, { Fragment, useState, useRef, useEffect } from "react";
 import { Button, Modal, Form, Row, Col } from "react-bootstrap";
+import { API_URL } from "../api";
 
 const CustReport = ({ profile }) => {
   const [inputs, setInputs] = useState({
@@ -49,7 +50,7 @@ const CustReport = ({ profile }) => {
     try {
       // Fetch districts based on the selected division
       const response = await fetch(
-        `http://localhost:5000/location/shop-loc/${selectedDivision}`,
+        `${API_URL}/location/shop-loc/${selectedDivision}`,
         {
           method: "GET",
         }
@@ -75,7 +76,7 @@ const CustReport = ({ profile }) => {
     try {
       // Fetch sub-districts based on the selected district
       const response = await fetch(
-        `http://localhost:5000/location/shop-locsub/${selectedDistrict}`,
+        `${API_URL}/location/shop-locsub/${selectedDistrict}`,
         {
           method: "GET",
         }
@@ -101,7 +102,7 @@ const CustReport = ({ profile }) => {
     try {
       // Fetch sub-districts based on the selected district
       const response = await fetch(
-        `http://localhost:5000/location/shop-locuc/${selectedSubDistrict}`,
+        `${API_URL}/location/shop-locuc/${selectedSubDistrict}`,
         {
           method: "GET",
         }
@@ -280,7 +281,7 @@ const CustReport = ({ profile }) => {
 
       // Send form data to backend
       const response = await fetch(
-        "http://localhost:5000/shop/submit-report-non-reg",
+        `${API_URL}/shop/submit-report-non-reg`,
         {
           method: "POST",
           headers: {
@@ -651,7 +652,7 @@ export default CustReport;
 //     try {
 //       // Fetch districts based on the selected division
 //       const response = await fetch(
-//         `http://localhost:5000/location/shop-loc/${selectedDivision}`,
+//         `${API_URL}/location/shop-loc/${selectedDivision}`,
 //         {
 //           method: "GET",
 //         }
@@ -677,7 +678,7 @@ export default CustReport;
 //     try {
 //       // Fetch sub-districts based on the selected district
 //       const response = await fetch(
-//         `http://localhost:5000/location/shop-locsub/${selectedDistrict}`,
+//         `${API_URL}/location/shop-locsub/${selectedDistrict}`,
 //         {
 //           method: "GET",
 //         }
@@ -702,7 +703,7 @@ export default CustReport;
 //   //     setUC(""); // Reset district when division changes
 //   //     try {
 //   //       // Fetch sub-districts based on the selected district
-//   //       const response = await fetch(`http://localhost:5000/location/shop-locuc/${selectedSubDistrict}`, {
+//   //       const response = await fetch(`${API_URL}/location/shop-locuc/${selectedSubDistrict}`, {
 //   //         method: "GET"
 //   //       });
 //   //       if (response.ok) {
@@ -879,7 +880,7 @@ export default CustReport;
 
 //       // Send form data to backend
 //       const response = await fetch(
-//         "http://localhost:5000/shop/submit-report-non-reg",
+//         `${API_URL}/shop/submit-report-non-reg`,
 //         {
 //           method: "POST",
 //           headers: {

@@ -1,5 +1,6 @@
 import React, { Fragment, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { API_URL } from "../api";
 
 const CustRegistration = ({ handleClose }) => {
     const [inputs, setInputs] = useState({
@@ -184,7 +185,7 @@ const CustRegistration = ({ handleClose }) => {
         e.preventDefault();
         try {
             const response = await fetch(
-                "http://localhost:5000/auth/cust-register",
+                `${API_URL}/auth/cust-register`,
                 {
                     method: "POST",
                     headers: {

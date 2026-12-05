@@ -2,7 +2,7 @@
 
 A full-stack platform that helps keep **essential commodity prices fair**. An administrator publishes the official **retail and wholesale price** of everyday goods (rice, lentils, oil, sugar…). Shops register and list what they sell. Customers check the official prices and **report shops that overcharge**, with photo evidence. The admin reviews reports by **division → district → sub-district → union**, follows trends on charts, and marks each case solved.
 
-Built with **React**, **Node.js / Express** and **PostgreSQL**, with JWT authentication. The location data is organised around Bangladesh's administrative divisions.
+Built with **React**, **Node.js / Express** and **PostgreSQL**, with role-based JWT authentication (admin, shop, customer). The location data is organised around Bangladesh's administrative divisions.
 
 ![Customer dashboard](docs/screenshots/customer-reports.png)
 
@@ -54,7 +54,7 @@ Built with **React**, **Node.js / Express** and **PostgreSQL**, with JWT authent
 | Frontend (2 apps) | React 18 (Create React App), React Router 5, React-Bootstrap, Chart.js (`react-chartjs-2`) |
 | Backend | Node.js, Express, `pg` (node-postgres) |
 | Database | PostgreSQL |
-| Auth | JWT (`jsonwebtoken`), passwords hashed with `bcrypt` |
+| Auth | JWT (`jsonwebtoken`) with roles (`admin` / `shop` / `customer`) and a 7-day expiry; passwords hashed with `bcrypt` |
 | Browser APIs | MediaDevices (camera capture), Geolocation |
 
 ## 🏗️ Architecture
@@ -78,16 +78,27 @@ flowchart LR
     API --> DB[(PostgreSQL)]
 ```
 
+### Security model
+- Every token carries a **role**, and `requireRole()` (`server/middlewares/auth.js`) checks it on each protected route. A shop or customer token can't reach admin endpoints.
+- **Admin:** manages the price list and all reports. The admin account is created once, through the first-run registration. After that, registration is closed.
+- **Shop:** can only change its own product list and see the reports filed against it.
+- **Customer:** can look up shops, submit reports and see only their own reports. The server takes the customer's identity and the shop's details from the database, not from the request.
+- API responses never include password hashes, and a shop's ID card photos are never shown to customers.
+- The server refuses to start with a missing or weak `jwtSecret`.
+- The React apps read the API address from `REACT_APP_API_URL` (`src/api.js`), which also attaches the login token to every request.
+
 The repo is a small monorepo:
 
 ```
 admin/     React app for the administrator
 shop/      React app for the public home, shops and customers
+  └── src/api.js     API base URL + attaches the login token to requests
 server/    Express REST API
   ├── routes/        auth, products, reports, location endpoints
-  ├── middlewares/   JWT checks for admin / shop / customer
+  ├── middlewares/   role-based JWT checks (auth.js)
   ├── bin/sql/database.sql   schema
-  └── bin/configdb.sh        creates the tables
+  ├── bin/configdb.sh        creates the tables
+  └── bin/seed.js            demo data (products, locations, accounts, reports)
 ```
 
 ### Data model
@@ -129,11 +140,20 @@ sudo -u postgres psql -c "CREATE DATABASE cpmsdb OWNER cpms_user;"
 
 ```bash
 cd server
-cp .env.example .env    # set jwtSecret and DB_PASSWORD
-./bin/configdb.sh       # creates the tables
+cp .env.example .env    # set jwtSecret (long random string) and DB_PASSWORD
+npm run db:setup        # creates the tables
+npm run seed            # optional: demo data (⚠️ deletes existing data)
 ```
 
-> **Location data:** the `locations` table starts empty. Load your division/district/upazila/union list into it, so that the address dropdowns in the registration and report forms are populated.
+The demo seed adds sample products, a small set of locations, shops, customers and reports. Every demo account uses the password **`demo1234`**:
+
+| Role | App | Login |
+|---|---|---|
+| Admin | admin app | `admin@cpms.demo` |
+| Shop | shop app → Shop | `01711000001` (shop ID 10001) |
+| Customer | shop app → Customer | `01700000011` (try entering shop ID `10002`) |
+
+Without the seed, open the admin app and use **Register** once to create the admin account. Then load your full division/district/upazila/union list into the `locations` table.
 
 ### 4. Run all three parts
 
@@ -144,15 +164,16 @@ cd server && npm start
 # terminal 2: shop and customer app on http://localhost:3000
 cd shop && npm start
 
-# terminal 3: admin app (answer "Y" when asked to use another port, e.g. 3001)
-cd admin && npm start
+# terminal 3: admin app on http://localhost:3001
+cd admin && PORT=3001 npm start      # Windows PowerShell: $env:PORT=3001; npm start
 ```
+
+To point the apps at a deployed API, copy `admin/.env.example` and `shop/.env.example` to `.env` and set `REACT_APP_API_URL`. On the server, set `CORS_ORIGINS` to your front-end URLs.
 
 Camera capture and GPS need a secure context: `localhost` works in development, and production must use HTTPS.
 
 ## 🗺️ Roadmap
 
-- [ ] Seed script for location data and demo accounts
 - [ ] Map view of reported shops
 - [ ] Price history and notifications when official prices change
 - [ ] Deployment (Docker Compose)

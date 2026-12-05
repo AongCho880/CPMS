@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Table, Button, Modal, Form } from "react-bootstrap";
 import "../style/reg.css";
+import { API_URL } from "../api";
 
 const UnsolvedRegShopReport = () => {
   const [shops, setShops] = useState([]);
@@ -27,7 +28,7 @@ const UnsolvedRegShopReport = () => {
 
   const fetchShops = async () => {
     try {
-      const response = await fetch("http://localhost:5000/adminreport/shops", {
+      const response = await fetch(`${API_URL}/adminreport/shops`, {
         method: "GET",
       });
 
@@ -54,7 +55,7 @@ const UnsolvedRegShopReport = () => {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/location/shop-loc/${selectedDivision}`,
+        `${API_URL}/location/shop-loc/${selectedDivision}`,
         {
           method: "GET",
         }
@@ -78,7 +79,7 @@ const UnsolvedRegShopReport = () => {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/location/shop-locsub/${selectedDistrict}`,
+        `${API_URL}/location/shop-locsub/${selectedDistrict}`,
         {
           method: "GET",
         }
@@ -100,7 +101,7 @@ const UnsolvedRegShopReport = () => {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/location/shop-locuc/${selectedSubDistrict}`,
+        `${API_URL}/location/shop-locuc/${selectedSubDistrict}`,
         {
           method: "GET",
         }
@@ -172,7 +173,7 @@ const UnsolvedRegShopReport = () => {
   ) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/adminreport/regshops/updateStatus/${divisionName}/${districtName}/${subdistrictName}/${unionName}/${wordName}/${roadName}/${shopName}`,
+        `${API_URL}/adminreport/regshops/updateStatus/${divisionName}/${districtName}/${subdistrictName}/${unionName}/${wordName}/${roadName}/${shopName}`,
         {
           method: "PUT",
           headers: {

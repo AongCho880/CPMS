@@ -1,5 +1,29 @@
 const router = require("express").Router();
 const pool = require("../db");
+const authAdmin = require("../middlewares/authAdmin");
+const shopAuth = require("../middlewares/shopAuth");
+const custAuth = require("../middlewares/custAuth");
+
+// ---- Access control for every /adminreport route ----
+// These responses contain customers' names, phone numbers and ID photos, so:
+//   /all-reports/shop/:shopPhone -> only that shop
+//   /all-reports/:custPhone      -> only that customer
+//   everything else              -> admin only
+const samePhone = (a, b) => String(a).replace(/[^\d+]/g, "") === String(b).replace(/[^\d+]/g, "");
+const ownOnly = (param) => (req, res, next) =>
+  samePhone(decodeURIComponent(req.path.split("/").pop()), req.user)
+    ? next()
+    : res.status(403).json({ message: "You can only view your own reports." });
+
+router.use((req, res, next) => {
+  if (/^\/all-reports\/shop\/[^/]+$/.test(req.path)) {
+    return shopAuth(req, res, () => ownOnly()(req, res, next));
+  }
+  if (/^\/all-reports\/[^/]+$/.test(req.path)) {
+    return custAuth(req, res, () => ownOnly()(req, res, next));
+  }
+  return authAdmin(req, res, next);
+});
 
 // Assuming you have already set up your database connection and Express server
 

@@ -11,6 +11,7 @@ import {
   Tooltip,
   Legend,
 } from "chart.js";
+import { API_URL } from "../api";
 
 ChartJS.register(
   CategoryScale,
@@ -36,7 +37,7 @@ const BarChart = () => {
   const [showSubDistrictModal, setShowSubDistrictModal] = useState(false);
 
   useEffect(() => {
-    fetch("http://localhost:5000/adminreport/reg/count_unsolved_solved_div/")
+    fetch(`${API_URL}/adminreport/reg/count_unsolved_solved_div/`)
       .then((response) => response.json())
       .then((data) => {
         setData1(data);
@@ -48,7 +49,7 @@ const BarChart = () => {
   }, []);
 
   useEffect(() => {
-    fetch("http://localhost:5000/adminreport/nonreg/count_unsolved_solved_div/")
+    fetch(`${API_URL}/adminreport/nonreg/count_unsolved_solved_div/`)
       .then((response) => response.json())
       .then((data) => {
         setData2(data);
@@ -75,7 +76,7 @@ const BarChart = () => {
 
   const fetchRegDistrictData = (division) => {
     fetch(
-      `http://localhost:5000/adminreport/reg/count_unsolved_solved_district/${division}`
+      `${API_URL}/adminreport/reg/count_unsolved_solved_district/${division}`
     )
       .then((response) => response.json())
       .then((data) => {
@@ -89,7 +90,7 @@ const BarChart = () => {
 
   const fetchNonRegDistrictData = (division) => {
     fetch(
-      `http://localhost:5000/adminreport/nonreg/count_unsolved_solved_district/${division}`
+      `${API_URL}/adminreport/nonreg/count_unsolved_solved_district/${division}`
     )
       .then((response) => response.json())
       .then((data) => {
@@ -103,7 +104,7 @@ const BarChart = () => {
 
   const fetchRegSubDistrictData = (division, district) => {
     fetch(
-      `http://localhost:5000/adminreport/reg/count_unsolved_solved_subdistrict/${division}/${district}`
+      `${API_URL}/adminreport/reg/count_unsolved_solved_subdistrict/${division}/${district}`
     ) // Corrected URL
       .then((response) => response.json())
       .then((data) => {
@@ -117,7 +118,7 @@ const BarChart = () => {
 
   const fetchNonRegSubDistrictData = (division, district) => {
     fetch(
-      `http://localhost:5000/adminreport/nonreg/count_unsolved_solved_subdistrict/${division}/${district}`
+      `${API_URL}/adminreport/nonreg/count_unsolved_solved_subdistrict/${division}/${district}`
     ) // Corrected URL
       .then((response) => response.json())
       .then((data) => {
@@ -641,7 +642,7 @@ export default BarChart;
 //   const [data2, setData2] = useState(null);
 
 //   useEffect(() => {
-//     fetch('http://localhost:5000/adminreport/reg/count_unsolved_solved_div/')
+//     fetch(`${API_URL}/adminreport/reg/count_unsolved_solved_div/`)
 //       .then(response => response.json())
 //       .then(data => {
 //         setData1(data);
@@ -653,7 +654,7 @@ export default BarChart;
 //   }, []);
 
 //   useEffect(() => {
-//     fetch('http://localhost:5000/adminreport/nonreg/count_unsolved_solved_div/')
+//     fetch(`${API_URL}/adminreport/nonreg/count_unsolved_solved_div/`)
 //       .then(response => response.json())
 //       .then(data => {
 //         setData2(data);
@@ -747,7 +748,7 @@ export default BarChart;
 //   // const [showSubDistrictModal, setShowSubDistrictModal] = useState(false);
 
 //   useEffect(() => {
-//     fetch('http://localhost:5000/adminreport/reg/count_unsolved_solved_div/')
+//     fetch(`${API_URL}/adminreport/reg/count_unsolved_solved_div/`)
 //       .then(response => response.json())
 //       .then(data => {
 //         // Process data here
@@ -762,7 +763,7 @@ export default BarChart;
 //   }, []);
 
 //   useEffect(() => {
-//     fetch('http://localhost:5000/adminreport/nonreg/count_unsolved_solved_div/')
+//     fetch(`${API_URL}/adminreport/nonreg/count_unsolved_solved_div/`)
 //       .then(response => response.json())
 //       .then(data => {
 //         console.log("from bar Non Reg-----------",data);
@@ -784,7 +785,7 @@ export default BarChart;
 //   };
 
 //   const fetchRegDistrictData = (division) => {
-//     fetch(`http://localhost:5000/adminreport/reg/count_unsolved_solved_district/${division}`)
+//     fetch(`${API_URL}/adminreport/reg/count_unsolved_solved_district/${division}`)
 //       .then(response => response.json())
 //       .then(data => {
 //         setData3(processData3(data));
@@ -797,7 +798,7 @@ export default BarChart;
 //   };
 
 //   const fetchNonRegDistrictData = (division) => {
-//     fetch(`http://localhost:5000/adminreport/nonreg/count_unsolved_solved_district/${division}`)
+//     fetch(`${API_URL}/adminreport/nonreg/count_unsolved_solved_district/${division}`)
 //       .then(response => response.json())
 //       .then(data => {
 //         setData4(processData4(data));
@@ -811,7 +812,7 @@ export default BarChart;
 
 //   // const handleNonRegDivisionClick = (division) => {
 //   //   // Fetch data for the districts of the clicked division
-//   //   fetch(`http://localhost:5000/adminreport/${division}/count_unsolved_solved_district/`)
+//   //   fetch(`${API_URL}/adminreport/${division}/count_unsolved_solved_district/`)
 //   //     .then(response => response.json())
 //   //     .then(data => {
 //   //       // Process data here for districts
@@ -826,7 +827,7 @@ export default BarChart;
 
 //   // const handleDistrictClick = (district) => {
 //   //   // Fetch data for the sub-districts of the clicked district
-//   //   fetch(`http://localhost:5000/adminreport/${district}/count_unsolved_solved_subdistrict/`)
+//   //   fetch(`${API_URL}/adminreport/${district}/count_unsolved_solved_subdistrict/`)
 //   //     .then(response => response.json())
 //   //     .then(data => {
 //   //       // Process data here for sub-districts
@@ -1082,7 +1083,7 @@ export default BarChart;
 //   const [data2, setData2] = useState(null);
 
 //   useEffect(() => {
-//     fetch('http://localhost:5000/adminreport/reg/count_unsolved_solved_div/')
+//     fetch(`${API_URL}/adminreport/reg/count_unsolved_solved_div/`)
 //       .then(response => response.json())
 //       .then(data => {
 //         // Process data here
@@ -1096,7 +1097,7 @@ export default BarChart;
 //   }, []);
 
 //   useEffect(() => {
-//     fetch('http://localhost:5000/adminreport/nonreg/count_unsolved_solved_div/')
+//     fetch(`${API_URL}/adminreport/nonreg/count_unsolved_solved_div/`)
 //       .then(response => response.json())
 //       .then(data => {
 //         console.log("from bar Non Reg-----------",data);

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import "../Style/CustProduct.css";
+import { API_URL } from "../api";
 
 const CustProducts = () => {
   const [products, setProducts] = useState([]);
@@ -13,7 +14,7 @@ const CustProducts = () => {
     const fetchProducts = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/products/all-products",
+          `${API_URL}/products/all-products`,
           {
             method: "GET",
           }

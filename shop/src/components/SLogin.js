@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Modal } from "react-bootstrap";
 import RegistrationForm from "./SRegister";
 import "../Style/ShopLogin.css";
+import { API_URL } from "../api";
 
 const SLogin = ({ setAuth }) => {
   const [showRegistration, setShowRegistration] = useState(false);
@@ -16,7 +17,7 @@ const SLogin = ({ setAuth }) => {
       const s_phone = formData.get("phone");
       const s_password = formData.get("password");
 
-      const response = await fetch("http://localhost:5000/auth/shop-login", {
+      const response = await fetch(`${API_URL}/auth/shop-login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -122,7 +123,7 @@ export default SLogin;
 //       const s_phone = formData.get("phone"); // Use "phone" here
 //       const s_password = formData.get("password"); // Use "password" here
 
-//       const response = await fetch("http://localhost:5000/auth/shop-login", {
+//       const response = await fetch(`${API_URL}/auth/shop-login`, {
 //         method: "POST",
 //         headers: {
 //           "Content-Type": "application/json",

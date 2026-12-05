@@ -13,6 +13,7 @@ import ShowProductlistdash from "./ShowProductlistDash";
 import AddProduct from "./AddProduct";
 import RegReportPage from "./RegReportPage";
 import NonRegReportPage from "./NonRegReportPage";
+import { API_URL } from "../api";
 
 const AdminDashboard = ({ setAuth }) => {
   const [mail, setMail] = useState("");
@@ -22,7 +23,7 @@ const AdminDashboard = ({ setAuth }) => {
   useEffect(() => {
     const getProfile = async () => {
       try {
-        const res = await fetch("http://localhost:5000/admin/admin-dashboard", {
+        const res = await fetch(`${API_URL}/admin/admin-dashboard`, {
           method: "GET",
           headers: { token: localStorage.token },
         });

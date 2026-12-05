@@ -7,7 +7,7 @@ router.get('/cust-dashboard', custAuth, async (req, res) => {
     
     try {
         const customer = await pool.query(
-            'SELECT * FROM customers WHERE c_phone = $1',
+            'SELECT c_id, c_name, c_phone, c_frontnid, c_backnid, c_selfiephoto FROM customers WHERE c_phone = $1' /* never send the password hash */,
             [req.user]
         );
         // console.log("Name: ",customer.rows[0].c_selfiephoto);

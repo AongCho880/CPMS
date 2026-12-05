@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import ProductList from './ProductList';
 import EditProductModal from './EditProductModal';
+import { API_URL } from "../api";
 
 const ShowProductlistdash = () => {
   const [products, setProducts] = useState([]);
@@ -10,7 +11,7 @@ const ShowProductlistdash = () => {
 
   const getProducts = async () => {
     try {
-      const res = await fetch("http://localhost:5000/products/all-products");
+      const res = await fetch(`${API_URL}/products/all-products`);
       const data = await res.json();
       console.log("After delete get all products: ", data);
       setProducts(data);
@@ -25,7 +26,7 @@ const ShowProductlistdash = () => {
 
   const saveEditedProduct = async (product) => {
     try {
-      const res = await fetch(`http://localhost:5000/products/edit-product/${product.p_id}`, {
+      const res = await fetch(`${API_URL}/products/edit-product/${product.p_id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(product),
@@ -45,7 +46,7 @@ const ShowProductlistdash = () => {
   const deleteProduct = async (productId) => {
     console.log("Delete Product called ID: ", productId);
     try {
-      const res = await fetch("http://localhost:5000/products/delete-product", {
+      const res = await fetch(`${API_URL}/products/delete-product`, {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ p_id: productId }),

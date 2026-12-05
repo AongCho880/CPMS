@@ -7,7 +7,9 @@ router.get('/shop-dashboard', shopAuth, async (req, res) => {
     
     try {
         const shop = await pool.query(
-            'SELECT * FROM shops WHERE s_phone = $1',
+            `SELECT s_id, s_name, s_phone, s_div, s_dist, s_subdist, s_union, s_word, s_road,
+                    s_location, s_photo, s_selfiephoto, s_frontnid, s_backnid
+             FROM shops WHERE s_phone = $1` /* never send the password hash */,
             [req.user]
         );
        

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Table, Button, Modal } from "react-bootstrap";
 import "../style/reg.css";
+import { API_URL } from "../api";
 
 const UnsolvedNonRegShopReport = () => {
   const [unions, setUnions] = useState([]);
@@ -26,7 +27,7 @@ const UnsolvedNonRegShopReport = () => {
   const fetchUnions = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/adminreport/nonreg/unions",
+        `${API_URL}/adminreport/nonreg/unions`,
         {
           method: "GET",
         }
@@ -116,7 +117,7 @@ const UnsolvedNonRegShopReport = () => {
   ) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/adminreport/nonreg/updateStatus/${divisionName}/${districtName}/${subdistrictName}/${unionName}`,
+        `${API_URL}/adminreport/nonreg/updateStatus/${divisionName}/${districtName}/${subdistrictName}/${unionName}`,
         {
           method: "PUT",
           headers: {
@@ -171,7 +172,7 @@ const UnsolvedNonRegShopReport = () => {
   ) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/adminreport/nonregshops/updateStatus/${divisionName}/${districtName}/${subdistrictName}/${unionName}/${wordName}/${roadName}/${shopName}`,
+        `${API_URL}/adminreport/nonregshops/updateStatus/${divisionName}/${districtName}/${subdistrictName}/${unionName}/${wordName}/${roadName}/${shopName}`,
         {
           method: "PUT",
           headers: {
@@ -838,7 +839,7 @@ export default UnsolvedNonRegShopReport;
 //   const fetchUnions = async () => {
 //     try {
 //       const response = await fetch(
-//         "http://localhost:5000/adminreport/nonreg/unions",
+//         `${API_URL}/adminreport/nonreg/unions`,
 //         {
 //           method: "GET",
 //         }
@@ -925,7 +926,7 @@ export default UnsolvedNonRegShopReport;
 //   ) => {
 //     try {
 //       const response = await fetch(
-//         `http://localhost:5000/adminreport/nonreg/updateStatus/${divisionName}/${districtName}/${subdistrictName}/${unionName}`,
+//         `${API_URL}/adminreport/nonreg/updateStatus/${divisionName}/${districtName}/${subdistrictName}/${unionName}`,
 //         {
 //           method: "PUT",
 //           headers: {
@@ -980,7 +981,7 @@ export default UnsolvedNonRegShopReport;
 //   ) => {
 //     try {
 //       const response = await fetch(
-//         `http://localhost:5000/adminreport/nonregshops/updateStatus/${divisionName}/${districtName}/${subdistrictName}/${unionName}/${wordName}/${roadName}/${shopName}`,
+//         `${API_URL}/adminreport/nonregshops/updateStatus/${divisionName}/${districtName}/${subdistrictName}/${unionName}/${wordName}/${roadName}/${shopName}`,
 //         {
 //           method: "PUT",
 //           headers: {

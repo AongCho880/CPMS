@@ -1,6 +1,7 @@
 import React, { Fragment, useState, useRef, useEffect } from "react";
 import { Button, Modal, Form, Image, Row, Col } from "react-bootstrap";
 import "../Style/CustShop.css";
+import { API_URL } from "../api";
 
 const CustShop = ({ profile }) => {
   const [inputs, setInputs] = useState({
@@ -20,24 +21,30 @@ const CustShop = ({ profile }) => {
   const productVideoRef = useRef(null);
   const productCanvasRef = useRef(null);
 
+  // Load the shop's products only after the customer has entered a shop.
+  // (Previously this ran on every keystroke of the shop ID; responses for partial
+  // IDs could arrive last and replace the list with an empty one.)
+  const enteredShopId = shopInfo?.s_id;
   useEffect(() => {
+    if (!enteredShopId) {
+      setProducts([]);
+      return;
+    }
+    let cancelled = false;
     const fetchProducts = async () => {
       try {
-        const res = await fetch(
-          `http://localhost:5000/products/shop-products/${shopId}`,
-          {
-            method: "GET",
-            headers: { token: localStorage.token },
-          }
-        );
+        const res = await fetch(`${API_URL}/products/shop-products/${enteredShopId}`);
         const data = await res.json();
-        setProducts(data);
+        if (!cancelled) setProducts(Array.isArray(data) ? data : []);
       } catch (err) {
         console.error(err.message);
       }
     };
     fetchProducts();
-  }, [shopId]);
+    return () => {
+      cancelled = true; // ignore responses for a shop the customer already left
+    };
+  }, [enteredShopId]);
 
   const handleCloseModal = () => {
     setShowModal(false);
@@ -60,14 +67,18 @@ const CustShop = ({ profile }) => {
 
   const handleEnterShop = async () => {
     try {
-      const response = await fetch(`http://localhost:5000/shop/${shopId}`, {
+      const response = await fetch(`${API_URL}/shop/${shopId}`, {
         method: "GET",
       });
       if (!response.ok) {
         throw new Error("Shop not found");
       }
-      const shopData = await response.json();
-      console.log("Cust shop frontend ------- : ", shopData);
+      const text = await response.text();
+      const shopData = text ? JSON.parse(text) : null;
+      if (!shopData) {
+        throw new Error("Shop not found");
+      }
+      setError(null);
       setShopInfo(shopData);
     } catch (error) {
       setError(error.message);
@@ -147,37 +158,19 @@ const CustShop = ({ profile }) => {
 
   const handleSubmitReport = async () => {
     try {
+      // The server fills in the shop's and customer's details from the database
       const formData = {
         s_id: shopInfo.s_id,
-        s_name: shopInfo.s_name,
-        s_phone: shopInfo.s_phone,
-        s_frontNID: shopInfo.s_frontnid,
-        s_backNID: shopInfo.s_backnid,
-        s_div: shopInfo.s_div,
-        s_dist: shopInfo.s_dist,
-        s_subdist: shopInfo.s_subdist,
-        s_union: shopInfo.s_union,
-        s_word: shopInfo.s_word,
-        s_road: shopInfo.s_road,
-        s_location: shopInfo.s_location,
-        c_phone: profile.c_phone,
-        c_name: profile.c_name,
-        c_selfiePhoto: profile.c_selfiephoto,
-        c_frontNID: profile.c_frontnid,
-        c_backNID: profile.c_backnid,
-        s_report_description: reportDescription,
-        date_time: currentDateTime,
         p_name: productName,
         p_photo: inputs.product,
-        s_photo: shopInfo.s_photo,
-        status: "Unsolved",
+        s_report_description: reportDescription,
       };
 
       // console.log("from Report-----------",formData);
 
       // console.log("from Report-----------",profile);
 
-      const response = await fetch("http://localhost:5000/shop/submit-report", {
+      const response = await fetch(`${API_URL}/shop/submit-report`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -560,7 +553,7 @@ export default CustShop;
 //     useEffect(() => {
 //         const fetchProducts = async () => {
 //             try {
-//                 const res = await fetch(`http://localhost:5000/products/shop-products/${shopId}`, {
+//                 const res = await fetch(`${API_URL}/products/shop-products/${shopId}`, {
 //                     method: "GET",
 //                     headers: { token: localStorage.token },
 //                 });
@@ -594,7 +587,7 @@ export default CustShop;
 
 //     const handleEnterShop = async () => {
 //         try {
-//             const response = await fetch(`http://localhost:5000/shop/${shopId}`, {
+//             const response = await fetch(`${API_URL}/shop/${shopId}`, {
 //                 method: "GET"
 //             });
 //             if (!response.ok) {
@@ -709,7 +702,7 @@ export default CustShop;
 
 //         // console.log("from Report-----------",profile);
 
-//             const response = await fetch("http://localhost:5000/shop/submit-report", {
+//             const response = await fetch(`${API_URL}/shop/submit-report`, {
 //                 method: "POST",
 //         headers: {
 //           "Content-Type": "application/json",

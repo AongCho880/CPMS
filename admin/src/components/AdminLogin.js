@@ -2,6 +2,7 @@ import React, { Fragment, useState } from "react";
 import { Link } from "react-router-dom";
 import { Container, Form, Button } from "react-bootstrap";
 import "../App.css";
+import { API_URL } from "../api";
 
 const AdminLogin = ({ setAuth }) => {
   const [inputs, setInputs] = useState({
@@ -18,7 +19,7 @@ const AdminLogin = ({ setAuth }) => {
     e.preventDefault();
     try {
       const body = { email, password };
-      const response = await fetch("http://localhost:5000/admin/admin-login", {
+      const response = await fetch(`${API_URL}/admin/admin-login`, {
         method: "POST",
         headers: {
           "Content-type": "application/json",

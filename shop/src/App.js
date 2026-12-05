@@ -9,11 +9,12 @@ import SDashboard from "./components/SDashboard";
 import Home from "./components/Home";
 import CustLogin from './components/CustLogin';
 import CustDash from "./components/CustDash";
+import { API_URL } from "./api";
 
 function App() {
     const checkAuthenticated = async () => {
         try {
-            const res = await fetch("http://localhost:5000/auth/check-auth", {
+            const res = await fetch(`${API_URL}/auth/check-auth`, {
                 method: "GET",
                 headers: { token: localStorage.token },
             });
